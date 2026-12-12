@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import ClickokLogoImage from '@/components/ClickokLogoImage';
 import { useLocation } from 'wouter';
 import { Headset, LockKeyhole, UserRound } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
@@ -45,7 +46,7 @@ export default function ClickokSupportLogin() {
   };
 
   return <main className="cks-page cks-login-page">
-    <header className="cks-topbar"><a className="cks-brand" href="/"><span className="cks-mark">C</span><b>CLICKOK <span>SUPPORT</span></b></a><span className="cks-preview"><i/>Acceso seguro</span></header>
+    <header className="cks-topbar"><a className="cks-brand" href="/"><ClickokLogoImage width={148} /><b className="cks-support-word">SUPPORT</b></a><span className="cks-preview"><i/>Acceso seguro</span></header>
     <section className="cks-login-card">
       <span className="cks-login-icon"><Headset size={23}/></span>
       <span className="cks-kicker">PORTAL DEL EQUIPO</span>
