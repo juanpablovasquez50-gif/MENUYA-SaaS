@@ -183,7 +183,7 @@ export async function ensureBusinessForCurrentUser(): Promise<MenuyaAuthContext 
     .replace(/^-|-$/g, '')
     .slice(0, 42) || 'mi-comercio';
   const slug = `${slugBase}-${context.user.id.slice(0, 6)}`;
-  const { error } = await supabase.rpc('register_business', {
+  const { error: registrationError } = await supabase.rpc('register_business', {
     p_name: businessName,
     p_slug: slug,
     p_business_type: businessType,
@@ -191,9 +191,30 @@ export async function ensureBusinessForCurrentUser(): Promise<MenuyaAuthContext 
     p_email: context.user.email || null,
     p_referral_code: String(metadata.referral_code || '').trim().toUpperCase() || null,
   });
-  if (error) throw error;
-  const { error: locationError } = await supabase.rpc('set_business_location_for_current_user', { p_city: businessCity, p_department: businessDepartment });
-  if (locationError) throw locationError;
+
+  // A network interruption or a parallel first-login request can report an
+  // error after the database has already created the membership. Re-read the
+  // authenticated context before deciding that sign-in itself has failed.
+  if (registrationError) {
+    const recoveredContext = await getAuthContext();
+    if (!recoveredContext || recoveredContext.memberships.length === 0) {
+      throw registrationError;
+    }
+    return recoveredContext;
+  }
+
+  // The account and its business membership are already valid at this point.
+  // Location metadata is secondary: a failure here must not leave the user on
+  // the login screen after Supabase has authenticated them. The location can
+  // be completed later from the business settings.
+  const { error: locationError } = await supabase.rpc(
+    'set_business_location_for_current_user',
+    { p_city: businessCity, p_department: businessDepartment },
+  );
+  if (locationError) {
+    console.warn('MENUYA: el comercio quedó creado; la ubicación se completará desde Ajustes.', locationError);
+  }
+
   return getAuthContext();
 }
 
