@@ -1931,3 +1931,121 @@ button,input,select,textarea{max-width:100%;touch-action:manipulation}
   .landing.clickok-world.stripe-inspired > footer.ck-footer > a:not(.atomlabs-credit) { grid-area:login!important; }
   .landing.clickok-world.stripe-inspired > footer.ck-footer > .menuya-trust-badges { grid-area:trust!important; }
 }
+
+
+/* Definitive footer brand lockup: keep CLICKOK and ATOMLABS visible without clipping. */
+.landing.clickok-world.stripe-inspired footer.ck-footer > .footer-brand-group,
+.public-store footer.public-store-landing-footer > .footer-brand-group {
+  grid-column: 1 / -1 !important;
+  grid-row: 1 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  justify-self: stretch !important;
+  gap: clamp(10px, 1.8vw, 20px) !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 auto 12px !important;
+  padding: 0 4px !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+.landing.clickok-world.stripe-inspired footer.ck-footer > .footer-brand-group > .brand,
+.public-store footer.public-store-landing-footer > .footer-brand-group > .brand {
+  display: inline-flex !important;
+  flex: 0 1 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  overflow: visible !important;
+}
+.landing.clickok-world.stripe-inspired footer.ck-footer > .footer-brand-group > .brand img,
+.public-store footer.public-store-landing-footer > .footer-brand-group > .brand img {
+  display: block !important;
+  width: clamp(128px, 16vw, 190px) !important;
+  height: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: contain !important;
+}
+.landing.clickok-world.stripe-inspired footer.ck-footer > .footer-brand-group > .atomlabs-credit,
+.public-store footer.public-store-landing-footer > .footer-brand-group > .atomlabs-credit {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  min-width: max-content !important;
+  max-width: none !important;
+  min-height: 24px !important;
+  margin: 0 !important;
+  padding: 0 0 0 clamp(10px, 1.4vw, 18px) !important;
+  border: 0 !important;
+  border-left: 1px solid #dce2eb !important;
+  color: #182235 !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+  white-space: nowrap !important;
+}
+.landing.clickok-world.stripe-inspired footer.ck-footer > .footer-brand-group > .atomlabs-credit b,
+.public-store footer.public-store-landing-footer > .footer-brand-group > .atomlabs-credit b {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  margin: 0 !important;
+  color: #182235 !important;
+  font-family: 'Archivo Black', var(--sans) !important;
+  font-size: clamp(12px, 1.15vw, 16px) !important;
+  line-height: 1 !important;
+  letter-spacing: -.35px !important;
+  white-space: nowrap !important;
+}
+.landing.clickok-world.stripe-inspired footer.ck-footer > .footer-brand-group .atomlabs-symbol,
+.public-store footer.public-store-landing-footer > .footer-brand-group .atomlabs-symbol {
+  display: block !important;
+  flex: 0 0 clamp(15px, 1.5vw, 20px) !important;
+  width: clamp(15px, 1.5vw, 20px) !important;
+  height: clamp(15px, 1.5vw, 20px) !important;
+  max-width: none !important;
+  overflow: visible !important;
+}
+@media (max-width: 700px) {
+  .landing.clickok-world.stripe-inspired footer.ck-footer > .footer-brand-group,
+  .public-store footer.public-store-landing-footer > .footer-brand-group {
+    grid-column: 1 / -1 !important;
+    grid-row: 1 !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    margin-bottom: 8px !important;
+    padding-inline: 0 !important;
+  }
+  .landing.clickok-world.stripe-inspired footer.ck-footer > .footer-brand-group > .brand img,
+  .public-store footer.public-store-landing-footer > .footer-brand-group > .brand img {
+    width: clamp(122px, 42vw, 160px) !important;
+  }
+  .landing.clickok-world.stripe-inspired footer.ck-footer > .footer-brand-group > .atomlabs-credit,
+  .public-store footer.public-store-landing-footer > .footer-brand-group > .atomlabs-credit {
+    padding-left: 10px !important;
+  }
+  .landing.clickok-world.stripe-inspired footer.ck-footer > .footer-brand-group > .atomlabs-credit b,
+  .public-store footer.public-store-landing-footer > .footer-brand-group > .atomlabs-credit b {
+    font-size: clamp(11px, 3.5vw, 13px) !important;
+  }
+}
+@media (max-width: 350px) {
+  .landing.clickok-world.stripe-inspired footer.ck-footer > .footer-brand-group,
+  .public-store footer.public-store-landing-footer > .footer-brand-group {
+    gap: 7px !important;
+  }
+  .landing.clickok-world.stripe-inspired footer.ck-footer > .footer-brand-group > .brand img,
+  .public-store footer.public-store-landing-footer > .footer-brand-group > .brand img {
+    width: 116px !important;
+  }
+  .landing.clickok-world.stripe-inspired footer.ck-footer > .footer-brand-group > .atomlabs-credit b,
+  .public-store footer.public-store-landing-footer > .footer-brand-group > .atomlabs-credit b {
+    font-size: 10px !important;
+  }
+}
