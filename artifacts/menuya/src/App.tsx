@@ -14,6 +14,7 @@ import CourierManagement from '@/components/CourierManagement';
 import CourierPortal from '@/components/CourierPortal';
 import ClickokSupport from '@/components/ClickokSupport';
 import ClickokSupportLogin from '@/components/ClickokSupportLogin';
+import ClickokLogoImage from '@/components/ClickokLogoImage';
 import * as React from 'react';
 import { type FormEvent, type ReactNode, useCallback, useEffect, useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -80,7 +81,7 @@ function RoutedErrorBoundary({ children }: { children: ReactNode }) {
   return <ErrorBoundary resetKey={location}>{children}</ErrorBoundary>;
 }
 function Brand({ inverse = false }: { inverse?: boolean }) {
-  return <Link href="/" className={`brand ${inverse ? 'brand-inverse' : ''}`} data-testid="link-menuya-home" aria-label="CLICKOK, inicio"><img src={inverse ? '/brand-clickok-dark.svg' : '/brand-clickok-light.svg'} alt="CLICKOK" /></Link>;
+  return <Link href="/" className={`brand ${inverse ? 'brand-inverse' : ''}`} data-testid="link-menuya-home" aria-label="CLICKOK, inicio"><ClickokLogoImage inverse={inverse} /></Link>;
 }
 function Button({ children, onClick, kind = 'solid', className = '', type = 'button', disabled = false, testId }: { children: ReactNode; onClick?: () => void; kind?: string; className?: string; type?: 'button' | 'submit'; disabled?: boolean; testId?: string }) {
   return <button type={type} onClick={onClick} disabled={disabled} data-testid={testId} className={`btn btn-${kind} ${className}`}>{children}</button>;
@@ -1408,7 +1409,7 @@ function PlatformAdminLogin({ onLogin }: { onLogin: (email: string, password: st
     finally { setBusy(false); }
   };
   return <main className="sa-login">
-    <div className="sa-login-brand"><img src="/brand-clickok-dark.svg" alt="CLICKOK" style={{width:188,height:'auto',display:'block'}} /><span className="sr-only">CLICKOK CONTROL CENTER</span></div>
+    <div className="sa-login-brand"><ClickokLogoImage inverse width={188} /><span className="sr-only">CLICKOK CONTROL CENTER</span></div>
     <section className="sa-login-card">
       <div className="sa-login-icon"><ShieldCheck size={25}/></div>
       <span className="sa-kicker">ÁREA RESTRINGIDA · ATOM LABS</span>
