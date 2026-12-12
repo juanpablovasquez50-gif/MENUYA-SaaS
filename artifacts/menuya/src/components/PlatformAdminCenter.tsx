@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import ClickokLogoImage from '@/components/ClickokLogoImage';
 import { Button as AstryxButton } from '@astryxdesign/core/Button';
 import type { FormEvent, ReactNode } from 'react';
 import { Link, useLocation } from 'wouter';
@@ -71,7 +72,7 @@ export default function PlatformAdminCenter({context,onLogout}:{context:MenuyaAu
  const initials=(context.profile?.full_name||context.user.email||'AD').slice(0,2).toUpperCase();
  const heading=nav.find(n=>n[0]===path)?.[1]||'Resumen';
  return <div className="sa-shell">
-  <aside className="sa-sidebar"><div className="sa-logo"><img src="/brand-clickok-dark.svg" alt="CLICKOK" style={{width:168,height:'auto',display:'block'}} /></div><div className="sa-workspace"><span className="sa-workspace-dot"/><span>ATOM LABS<small>Workspace principal</small></span><ChevronDown size={15}/></div><span className="sa-nav-label">PLATAFORMA</span>
+  <aside className="sa-sidebar"><div className="sa-logo"><ClickokLogoImage inverse width={168} /></div><div className="sa-workspace"><span className="sa-workspace-dot"/><span>ATOM LABS<small>Workspace principal</small></span><ChevronDown size={15}/></div><span className="sa-nav-label">PLATAFORMA</span>
    {nav.map(([url,label,Icon])=><button key={url} className={'sa-nav-item '+(path===url?'active':'')} onClick={()=>{setPath(url);setQuery('');}}><Icon size={17}/>{label}{url==='/admin/businesses'&&pending>0?<b>{pending}</b>:null}</button>)}
    <div className="sa-sidebar-bottom"><div className="sa-secure-box"><ShieldCheck size={17}/><b>Entorno protegido</b><span>Las acciones administrativas quedan registradas.</span></div><button className="sa-logout" onClick={onLogout}><LogOut size={17}/> Cerrar sesión</button></div>
   </aside>
