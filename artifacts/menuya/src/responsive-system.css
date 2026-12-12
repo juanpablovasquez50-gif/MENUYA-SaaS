@@ -2088,3 +2088,18 @@ button,input,select,textarea{max-width:100%;touch-action:manipulation}
   .sidebar .brand .clickok-logo-image { width: min(100%, 150px) !important; }
   .public-header .brand .clickok-logo-image { width: min(100%, 142px) !important; }
 }
+
+/* Waiter access previously constrained the complete wordmark inside a 48px icon tile. */
+.waiter-mark {
+  width: auto !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+}
+.waiter-mark .clickok-logo-image { width: min(100%, 158px) !important; max-height: 42px !important; }
