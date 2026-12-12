@@ -2049,3 +2049,42 @@ button,input,select,textarea{max-width:100%;touch-action:manipulation}
     font-size: 10px !important;
   }
 }
+
+
+/* Single source of truth for the CLICKOK wordmark in every application surface. */
+.clickok-logo-image {
+  display: block !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 48px !important;
+  object-fit: contain !important;
+  object-position: left center !important;
+  flex: 0 1 auto !important;
+  overflow: visible !important;
+}
+.brand { display: inline-flex !important; align-items: center !important; flex: 0 1 auto !important; min-width: 0 !important; max-width: 100% !important; overflow: visible !important; }
+.brand .clickok-logo-image { width: clamp(128px, 16vw, 202px) !important; }
+.landing-nav > .brand .clickok-logo-image { width: clamp(142px, 16vw, 202px) !important; }
+.landing-footer .brand .clickok-logo-image,
+.ck-footer .footer-brand-group > .brand .clickok-logo-image { width: clamp(122px, 15vw, 176px) !important; }
+.auth-mobile-brand .brand .clickok-logo-image { width: min(100%, 188px) !important; }
+.sidebar .brand .clickok-logo-image { width: min(100%, 170px) !important; }
+.public-header .brand .clickok-logo-image,
+.tracking-card > .brand .clickok-logo-image { width: min(100%, 154px) !important; }
+.sa-logo .clickok-logo-image { width: min(100%, 168px) !important; }
+.sa-login-brand .clickok-logo-image { width: min(100%, 188px) !important; }
+.cp-brand .clickok-logo-image { width: min(100%, 156px) !important; }
+.early-access-brand .clickok-logo-image { width: min(100%, 190px) !important; }
+.legal-brand { display: inline-flex !important; align-items: center !important; max-width: 100% !important; }
+.legal-brand .clickok-logo-image { width: min(100%, 154px) !important; }
+.cks-brand { display: inline-flex !important; align-items: center !important; gap: 8px !important; min-width: 0 !important; }
+.cks-brand .clickok-logo-image { width: min(38vw, 142px) !important; }
+.cks-brand .cks-support-word { flex: 0 0 auto; color: inherit; font-size: 9px; font-weight: 800; letter-spacing: .12em; }
+@media (max-width: 620px) {
+  .landing-nav > .brand .clickok-logo-image { width: clamp(126px, 39vw, 166px) !important; }
+  .landing-footer .brand .clickok-logo-image,
+  .ck-footer .footer-brand-group > .brand .clickok-logo-image { width: clamp(116px, 39vw, 154px) !important; }
+  .auth-mobile-brand .brand .clickok-logo-image { width: min(100%, 178px) !important; }
+  .sidebar .brand .clickok-logo-image { width: min(100%, 150px) !important; }
+  .public-header .brand .clickok-logo-image { width: min(100%, 142px) !important; }
+}
