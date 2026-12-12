@@ -1,4 +1,5 @@
 import * as React from 'react';
+import ClickokLogoImage from '@/components/ClickokLogoImage';
 import { Link } from 'wouter';
 import { ArrowLeft, ArrowRight, ShieldCheck, FileText, LockKeyhole } from 'lucide-react';
 import './LegalPages.css';
@@ -9,7 +10,7 @@ export default function LegalPages({ document }: Props) {
   const isPrivacy = document === 'privacy';
   return <main className="legal-shell">
     <header className="legal-nav">
-      <Link href="/" className="legal-brand">CLICK<span>OK</span></Link>
+      <Link href="/" className="legal-brand" aria-label="Volver al inicio"><ClickokLogoImage width={154} /></Link>
       <Link href="/" className="legal-back"><ArrowLeft size={16}/> Volver a CLICKOK</Link>
     </header>
     <article className="legal-document">
