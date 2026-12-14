@@ -1,0 +1,191 @@
+/*
+ * CLICKOK / MENUYA — module consistency
+ * ---------------------------------------------------------------
+ * Fixes found by walking every merchant module in the live app:
+ * each module now uses the same header, banners, empty states,
+ * cards and brand colours. Loaded after card-system.css.
+ */
+
+:root {
+  --brand: #7656ed;
+  --brand-soft: #f1edff;
+  --brand-border: rgba(118, 86, 237, 0.2);
+  --brand-tint: rgba(118, 86, 237, 0.05);
+  --text-muted: #68788b;
+}
+
+/* ---------------------------------------------------------------
+ * 1. Info banners — dashboard tip and help-center welcome look alike
+ * ------------------------------------------------------------- */
+:is(.dashboard-shell .workspace, body) :is(.help-dashboard-banner, .help-welcome) {
+  border: 1px solid var(--brand-border);
+  border-radius: var(--card-radius, 14px);
+  background: var(--brand-tint);
+  box-shadow: none;
+  padding: var(--card-pad, 20px);
+}
+:is(.dashboard-shell .workspace, body) .help-dashboard-banner { margin: 0 0 var(--section-gap, 24px); }
+
+/* ---------------------------------------------------------------
+ * 2. Help center — its dark hero becomes the standard page header
+ *    (eyebrow, title, description) used by every other module.
+ * ------------------------------------------------------------- */
+:is(.dashboard-shell .workspace, body) .help-center { gap: var(--section-gap, 24px); }
+
+:is(.dashboard-shell .workspace, body) .help-hero {
+  order: -1;
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink, #182331);
+  overflow: visible;
+}
+:is(.dashboard-shell .workspace, body) .help-hero .eyebrow { color: var(--brand); }
+:is(.dashboard-shell .workspace, body) .help-hero h1 {
+  margin: 4px 0 0;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink, #182331);
+}
+:is(.dashboard-shell .workspace, body) .help-hero h1 br { display: none; }
+:is(.dashboard-shell .workspace, body) .help-hero h1 em {
+  font-style: normal;
+  color: var(--ink, #182331);
+}
+:is(.dashboard-shell .workspace, body) .help-hero h1 em::before { content: ' '; }
+:is(.dashboard-shell .workspace, body) .help-hero p {
+  max-width: 640px;
+  margin: var(--sp-2, 8px) 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+:is(.dashboard-shell .workspace, body) .help-hero-mark { display: none; }
+
+/* Same title size as every other module header */
+:is(.dashboard-shell .workspace, body) :is(.page-title h1, .help-hero h1) { font-size: 28px; }
+
+/* ---------------------------------------------------------------
+ * 3. Empty states — same card wherever a module is empty
+ *    (products, orders, customers, POS…). Empty states that already
+ *    sit inside a panel keep the panel as their only frame.
+ * ------------------------------------------------------------- */
+:is(.dashboard-shell .workspace, body) .page-content > .empty-state {
+  padding: var(--sp-7, 48px) var(--sp-5, 24px);
+  background: var(--card-bg, #fff);
+  border: var(--card-border, 1px solid #e3e8f0);
+  border-radius: var(--card-radius, 14px);
+  box-shadow: var(--card-shadow, none);
+  margin-bottom: var(--section-gap, 24px);
+}
+:is(.dashboard-shell .workspace, body) .empty-icon {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+:is(.dashboard-shell .workspace, body) .empty-state p { color: var(--text-muted); font-size: 13px; }
+:is(.dashboard-shell .workspace, body) .empty-state h3 { font-size: 16px; }
+
+/* ---------------------------------------------------------------
+ * 4. Plan & subscription
+ * ------------------------------------------------------------- */
+/* Current-plan strip: was green with square corners (old palette) */
+:is(.dashboard-shell .workspace, body) .current-plan {
+  padding: var(--card-pad, 20px);
+  background: var(--card-bg, #fff);
+  border: var(--card-border, 1px solid #e3e8f0);
+  border-radius: var(--card-radius, 14px);
+  box-shadow: var(--card-shadow, none);
+  margin-bottom: var(--section-gap, 24px);
+}
+:is(.dashboard-shell .workspace, body) .current-plan h2 span { color: var(--ink, #182331); }
+:is(.dashboard-shell .workspace, body) .current-plan h2 small,
+:is(.dashboard-shell .workspace, body) .current-plan p { color: var(--text-muted); font-size: 12px; }
+
+:is(.dashboard-shell .workspace, body) .plans-grid {
+  gap: var(--grid-gap, 16px);
+  margin: 0 0 var(--section-gap, 24px);
+}
+
+/* Plan prices rendered invisible in the production bundle */
+:is(.dashboard-shell .workspace, body) .plan-card .plan-price {
+  margin: var(--sp-2, 8px) 0 0;
+  color: var(--ink, #182331) !important;
+  -webkit-text-fill-color: currentColor !important;
+  background: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  line-height: 1.2;
+}
+:is(.dashboard-shell .workspace, body) .plan-card .plan-price small {
+  color: var(--text-muted) !important;
+  -webkit-text-fill-color: currentColor !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+:is(.dashboard-shell .workspace, body) .plan-card .plan-products { color: var(--text-muted); font-size: 12px; }
+
+/* ---------------------------------------------------------------
+ * 5. Badges (Insignias) — tier cards use the inset radius
+ *    (tier gradients and active state are kept on purpose)
+ * ------------------------------------------------------------- */
+:is(.dashboard-shell .workspace, body) .badge-tier-card { border-radius: var(--card-inset-radius, 10px); }
+:is(.dashboard-shell .workspace, body) .badge-tier-grid { gap: var(--grid-gap, 16px); }
+
+/* ---------------------------------------------------------------
+ * 6. Studio — live preview frame matches the other cards
+ * ------------------------------------------------------------- */
+:is(.dashboard-shell .workspace, body) .studio-preview {
+  border: var(--card-border, 1px solid #e3e8f0);
+  border-radius: var(--card-radius, 14px);
+  background: #f7f8fc;
+  box-shadow: var(--card-shadow, none);
+}
+:is(.dashboard-shell .workspace, body) .studio-intro {
+  padding: var(--card-pad, 20px);
+  background: transparent;
+}
+:is(.dashboard-shell .workspace, body) .studio-controls .studio-section {
+  padding: var(--card-pad, 20px);
+}
+
+/* ---------------------------------------------------------------
+ * 7. Settings — description no longer touches the first field label
+ * ------------------------------------------------------------- */
+:is(.dashboard-shell .workspace, body) .setting-section h2 { margin: 6px 0 var(--sp-2, 8px); }
+:is(.dashboard-shell .workspace, body) .setting-section > p,
+:is(.dashboard-shell .workspace, body) .setting-section > .subtle {
+  margin: 0 0 var(--sp-4, 16px);
+  color: var(--text-muted);
+}
+
+/* ---------------------------------------------------------------
+ * 8. Top bar — notification bell kept at full size on phones
+ * ------------------------------------------------------------- */
+:is(.dashboard-shell .workspace, body) .workspace-top .top-icon {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: 10px;
+  color: var(--text-muted);
+}
+:is(.dashboard-shell .workspace, body) .workspace-top .top-icon svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  max-width: none;
+}
+:is(.dashboard-shell .workspace, body) .workspace-top .top-icon:hover { color: var(--brand); background: var(--brand-soft); }
+
+/* ---------------------------------------------------------------
+ * Mobile
+ * ------------------------------------------------------------- */
+@media (max-width: 640px) {
+  :is(.dashboard-shell .workspace, body) :is(.page-title h1, .help-hero h1) { font-size: 25px; }
+  :is(.dashboard-shell .workspace, body) .page-content > .empty-state { padding: var(--sp-6, 32px) var(--sp-4, 16px); }
+  :is(.dashboard-shell .workspace, body) .current-plan { flex-direction: column; align-items: flex-start; gap: var(--sp-3, 12px); }
+}
