@@ -1,0 +1,302 @@
+/*
+ * CLICKOK / MENUYA — layout rhythm
+ * ---------------------------------------------------------------
+ * Single source of truth for spacing and responsive layout.
+ * Loaded LAST (after responsive-system.css) so it settles the
+ * spacing conflicts accumulated across older stylesheets.
+ *
+ * Breakpoints (only these three):
+ *   desktop  ≥ 1025px
+ *   tablet   641px – 1024px
+ *   mobile   ≤ 640px
+ *
+ * Spacing scale: 4 · 8 · 12 · 16 · 24 · 32 · 48
+ * Colors, fonts and component visuals are intentionally untouched.
+ *
+ * Selectors are prefixed with :is(.dashboard-shell .workspace, body) so they
+ * outrank the older ".dashboard-shell .workspace :where(...)" layer in
+ * menuya.css while still applying to portals outside the dashboard.
+ */
+
+:root {
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+
+  /* Responsive tokens (desktop values) */
+  --gutter: var(--sp-6);        /* page side padding            */
+  --section-gap: var(--sp-5);   /* space between page blocks    */
+  --grid-gap: var(--sp-4);      /* gap inside grids             */
+  --card-pad: 20px;             /* padding inside panels/cards  */
+  --control-gap: var(--sp-2);   /* gap between buttons/inputs   */
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --gutter: var(--sp-5);
+    --section-gap: 20px;
+    --grid-gap: 14px;
+    --card-pad: 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --gutter: var(--sp-4);
+    --section-gap: var(--sp-4);
+    --grid-gap: var(--sp-3);
+    --card-pad: var(--sp-4);
+  }
+}
+
+/* ---------------------------------------------------------------
+ * 1. Page frame
+ * ------------------------------------------------------------- */
+:is(.dashboard-shell .workspace, body) .workspace-top {
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+  gap: var(--sp-3);
+}
+
+:is(.dashboard-shell .workspace, body) .page-content {
+  padding: var(--sp-6) var(--gutter) calc(var(--sp-7) + var(--menuya-safe-bottom, 0px));
+}
+
+:is(.dashboard-shell .workspace, body) .page-title {
+  gap: var(--sp-4);
+  margin-bottom: var(--section-gap);
+}
+:is(.dashboard-shell .workspace, body) .page-title h1 { margin-bottom: 0; }
+:is(.dashboard-shell .workspace, body) .page-title p { margin-top: var(--sp-2); margin-bottom: 0; }
+:is(.dashboard-shell .workspace, body) .page-title .title-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--control-gap);
+}
+
+/* Consistent vertical rhythm between top-level blocks */
+:is(.dashboard-shell .workspace, body) .page-content > .metrics-grid,
+:is(.dashboard-shell .workspace, body) .page-content > .toolbar,
+:is(.dashboard-shell .workspace, body) .page-content > .filters,
+:is(.dashboard-shell .workspace, body) .page-content > .panel,
+:is(.dashboard-shell .workspace, body) .page-content > .dashboard-grid,
+:is(.dashboard-shell .workspace, body) .page-content > .admin-overview-grid,
+:is(.dashboard-shell .workspace, body) .page-content > .analytics-grid,
+:is(.dashboard-shell .workspace, body) .page-content > .settings-grid,
+:is(.dashboard-shell .workspace, body) .page-content > .editor-layout,
+:is(.dashboard-shell .workspace, body) .page-content > .managed-product-grid {
+  margin-bottom: var(--section-gap);
+}
+:is(.dashboard-shell .workspace, body) .page-content > :last-child { margin-bottom: 0; }
+
+:is(.dashboard-shell .workspace, body) .section-heading {
+  gap: var(--sp-3);
+  margin: var(--section-gap) 0 var(--sp-3);
+}
+
+/* ---------------------------------------------------------------
+ * 2. Grids
+ * ------------------------------------------------------------- */
+:is(.dashboard-shell .workspace, body) .metrics-grid,
+:is(.dashboard-shell .workspace, body) .dashboard-grid,
+:is(.dashboard-shell .workspace, body) .admin-overview-grid,
+:is(.dashboard-shell .workspace, body) .analytics-grid,
+:is(.dashboard-shell .workspace, body) .settings-grid,
+:is(.dashboard-shell .workspace, body) .editor-layout,
+:is(.dashboard-shell .workspace, body) .managed-product-grid,
+:is(.dashboard-shell .workspace, body) .courier-columns,
+:is(.dashboard-shell .workspace, body) .vet-layout,
+:is(.dashboard-shell .workspace, body) .vet-pharmacy-layout,
+:is(.dashboard-shell .workspace, body) .help-grid {
+  gap: var(--grid-gap);
+}
+
+:is(.dashboard-shell .workspace, body) .form-grid {
+  column-gap: var(--sp-4);
+  row-gap: var(--sp-4);
+}
+
+/* ---------------------------------------------------------------
+ * 3. Cards & panels
+ * ------------------------------------------------------------- */
+:is(.dashboard-shell .workspace, body) .panel,
+:is(.dashboard-shell .workspace, body) .setting-section {
+  padding: var(--card-pad);
+}
+
+:is(.dashboard-shell .workspace, body) .metric {
+  padding: var(--sp-4);
+}
+
+:is(.dashboard-shell .workspace, body) .panel-head {
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+}
+
+:is(.dashboard-shell .workspace, body) .help-card { padding: var(--card-pad); gap: var(--sp-3); }
+
+/* ---------------------------------------------------------------
+ * 4. Toolbars, filters, actions
+ * ------------------------------------------------------------- */
+:is(.dashboard-shell .workspace, body) .toolbar,
+:is(.dashboard-shell .workspace, body) .filters,
+:is(.dashboard-shell .workspace, body) .page-actions {
+  gap: var(--control-gap);
+  margin: 0 0 var(--sp-4);
+}
+
+:is(.dashboard-shell .workspace, body) .field { gap: 6px; }
+:is(.dashboard-shell .workspace, body) .form-stack { display: grid; gap: var(--sp-4); }
+
+/* ---------------------------------------------------------------
+ * 5. Modals
+ * ------------------------------------------------------------- */
+:is(.dashboard-shell .workspace, body) .modal-head { padding: var(--sp-4) var(--card-pad); gap: var(--sp-3); }
+:is(.dashboard-shell .workspace, body) .modal-form,
+:is(.dashboard-shell .workspace, body) .checkout-form { padding: var(--card-pad); }
+:is(.dashboard-shell .workspace, body) .modal-actions {
+  gap: var(--control-gap);
+  margin-top: var(--sp-5);
+  padding-top: var(--sp-4);
+}
+
+/* ---------------------------------------------------------------
+ * 6. Restaurant operations (tables / waiters / kitchen)
+ *    Older layers use !important, so these must as well.
+ * ------------------------------------------------------------- */
+:is(.dashboard-shell .workspace, body) .restaurant-ops-head { gap: var(--sp-4) !important; margin-bottom: var(--section-gap) !important; }
+:is(.dashboard-shell .workspace, body) .restaurant-ops-actions { gap: var(--control-gap) !important; }
+:is(.dashboard-shell .workspace, body) .restaurant-ops-grid { gap: var(--grid-gap) !important; }
+:is(.dashboard-shell .workspace, body) .restaurant-ops-panel { padding: var(--card-pad) !important; }
+:is(.dashboard-shell .workspace, body) .restaurant-ops-panel-head { gap: var(--sp-3) !important; padding-bottom: var(--sp-3) !important; }
+:is(.dashboard-shell .workspace, body) .chef-order-list { gap: var(--grid-gap) !important; }
+:is(.dashboard-shell .workspace, body) .waiter-section-head { gap: var(--sp-3) !important; margin: var(--sp-5) auto var(--sp-3) !important; }
+
+/* ---------------------------------------------------------------
+ * 7. Point of sale
+ * ------------------------------------------------------------- */
+:is(.dashboard-shell .workspace, body) .pos-layout { gap: var(--grid-gap); }
+:is(.dashboard-shell .workspace, body) .pos-products { gap: var(--sp-3); margin-top: var(--sp-4); }
+:is(.dashboard-shell .workspace, body) .pos-cash-history-grid,
+:is(.dashboard-shell .workspace, body) .pos-option-actions { gap: var(--sp-3); }
+
+/* ---------------------------------------------------------------
+ * 8. Support desk & courier
+ * ------------------------------------------------------------- */
+:is(.dashboard-shell .workspace, body) .cks-main { padding: var(--sp-6) var(--gutter); }
+:is(.dashboard-shell .workspace, body) .courier-page { gap: var(--grid-gap); }
+
+/* ---------------------------------------------------------------
+ * 9. Public storefront
+ * ------------------------------------------------------------- */
+:is(.dashboard-shell .workspace, body) .public-main {
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+/* ===============================================================
+ * TABLET  (641px – 1024px)
+ * Two-column layouts with large fixed minimum widths overflowed
+ * here (e.g. restaurant ops needed 656px+ beside the sidebar).
+ * =============================================================== */
+@media (max-width: 1024px) {
+  :is(.dashboard-shell .workspace, body) .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  :is(.dashboard-shell .workspace, body) .dashboard-grid,
+:is(.dashboard-shell .workspace, body) .admin-overview-grid,
+:is(.dashboard-shell .workspace, body) .analytics-grid,
+:is(.dashboard-shell .workspace, body) .editor-layout,
+:is(.dashboard-shell .workspace, body) .vet-layout,
+:is(.dashboard-shell .workspace, body) .vet-pharmacy-layout,
+:is(.dashboard-shell .workspace, body) .ms-content-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :is(.dashboard-shell .workspace, body) .restaurant-ops-grid,
+:is(.dashboard-shell .workspace, body) .waiter-work {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  :is(.dashboard-shell .workspace, body) .restaurant-ops-head {
+    flex-wrap: wrap !important;
+    align-items: flex-start !important;
+  }
+
+  :is(.dashboard-shell .workspace, body) .managed-product-grid,
+:is(.dashboard-shell .workspace, body) .help-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :is(.dashboard-shell .workspace, body) .chef-order-list {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)) !important;
+  }
+
+  :is(.dashboard-shell .workspace, body) .studio-shell { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* POS keeps the cart beside the catalogue down to 900px,
+   then stacks so neither column gets squeezed. */
+@media (max-width: 900px) {
+  :is(.dashboard-shell .workspace, body) .pos-layout { grid-template-columns: minmax(0, 1fr); }
+  :is(.dashboard-shell .workspace, body) .pos-cart { position: static; }
+  :is(.dashboard-shell .workspace, body) .cks-inbox { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ===============================================================
+ * MOBILE  (≤ 640px)
+ * =============================================================== */
+@media (max-width: 640px) {
+  :is(.dashboard-shell .workspace, body) .page-content {
+    padding: 20px var(--gutter) calc(32px + var(--menuya-safe-bottom, 0px));
+  }
+
+  :is(.dashboard-shell .workspace, body) .page-title {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--sp-3);
+  }
+  :is(.dashboard-shell .workspace, body) .page-title .title-action { width: 100%; }
+  :is(.dashboard-shell .workspace, body) .page-title .title-action > * { flex: 1 1 auto; }
+
+  :is(.dashboard-shell .workspace, body) .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :is(.dashboard-shell .workspace, body) .metric { padding: var(--sp-3); }
+
+  :is(.dashboard-shell .workspace, body) .settings-grid,
+:is(.dashboard-shell .workspace, body) .form-grid,
+:is(.dashboard-shell .workspace, body) .courier-columns,
+:is(.dashboard-shell .workspace, body) .managed-product-grid,
+:is(.dashboard-shell .workspace, body) .help-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :is(.dashboard-shell .workspace, body) .panel-head,
+:is(.dashboard-shell .workspace, body) .section-heading {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  :is(.dashboard-shell .workspace, body) .toolbar,
+:is(.dashboard-shell .workspace, body) .filters,
+:is(.dashboard-shell .workspace, body) .page-actions { flex-wrap: wrap; }
+
+  :is(.dashboard-shell .workspace, body) .modal-actions { flex-wrap: wrap; }
+  :is(.dashboard-shell .workspace, body) .modal-actions > * { flex: 1 1 140px; }
+
+  :is(.dashboard-shell .workspace, body) .pos-products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); }
+  :is(.dashboard-shell .workspace, body) .pos-cash-history-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  :is(.dashboard-shell .workspace, body) .restaurant-ops-actions { width: 100%; justify-content: flex-start !important; flex-wrap: wrap !important; }
+
+  :is(.dashboard-shell .workspace, body) .cks-main { padding: 20px var(--gutter); }
+
+}
+
+/* Very small phones (≤ 340px): single column for dense cards */
+@media (max-width: 340px) {
+  :is(.dashboard-shell .workspace, body) .metrics-grid { grid-template-columns: minmax(0, 1fr); }
+}

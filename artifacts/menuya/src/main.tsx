@@ -6,6 +6,8 @@ import { defineTheme, Theme } from '@astryxdesign/core/theme';
 import { neutralTheme } from '@astryxdesign/theme-neutral/built';
 
 import App from './App';
+// Loaded after App so it follows every module stylesheet (POS, restaurant, support…).
+import './layout-rhythm.css';
 import { ErrorBoundary } from '@/components/error-boundary';
 
 const clickokTheme = defineTheme({
