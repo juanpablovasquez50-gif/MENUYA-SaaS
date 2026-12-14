@@ -1,0 +1,126 @@
+/*
+ * CLICKOK / MENUYA — card system
+ * ---------------------------------------------------------------
+ * One look for every card in the merchant app, superadmin, support,
+ * waiter / kitchen portals and help center. Loaded after
+ * layout-rhythm.css (spacing lives there; this file is surface only).
+ *
+ * Three roles:
+ *   surface      — top-level cards (panels, metrics, plans, tickets…)
+ *   interactive  — surface cards you can click (lift on hover)
+ *   inset        — cards nested inside another card (no shadow, smaller radius)
+ *
+ * Out of scope on purpose: the public storefront (each business
+ * themes its own cards), the marketing landing, login / early-access
+ * screens, order tracking and the AI assistant panel.
+ */
+
+:root {
+  --card-bg: #ffffff;
+  --card-border-color: #e3e8f0;
+  --card-border: 1px solid var(--card-border-color);
+  --card-radius: 14px;
+  --card-shadow: 0 3px 14px rgba(25, 35, 58, 0.035);
+
+  --card-hover-border-color: #cfc6fb;
+  --card-hover-shadow: 0 10px 26px rgba(25, 35, 58, 0.08);
+
+  --card-inset-radius: 10px;
+
+  --card-selected-color: #7656ed;
+}
+
+/* ---------------------------------------------------------------
+ * Surface cards
+ * ------------------------------------------------------------- */
+:is(.dashboard-shell .workspace, body) :is(
+  .panel,
+  .metric,
+  .sa-panel,
+  .ms-card,
+  .help-card,
+  .plan-card,
+  .orders-tablet-card
+) {
+  background: var(--card-bg);
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+}
+
+/* Restaurant ops and waiter / kitchen portals were styled with
+   !important in older layers, so the same weight is needed here. */
+:is(.dashboard-shell .workspace, body) :is(
+  .restaurant-ops-panel,
+  .waiter-work > section,
+  .waiter-work > aside,
+  .waiter-orders > article,
+  .chef-ticket
+) {
+  background: var(--card-bg) !important;
+  border: var(--card-border) !important;
+  border-radius: var(--card-radius) !important;
+  box-shadow: var(--card-shadow) !important;
+}
+
+/* ---------------------------------------------------------------
+ * Interactive cards — one consistent hover
+ * ------------------------------------------------------------- */
+:is(.dashboard-shell .workspace, body) :is(.help-card, .orders-tablet-card) {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+@media (hover: hover) {
+  :is(.dashboard-shell .workspace, body) :is(.help-card, .orders-tablet-card):hover {
+    border-color: var(--card-hover-border-color);
+    box-shadow: var(--card-hover-shadow);
+    transform: translateY(-2px);
+  }
+}
+
+:is(.dashboard-shell .workspace, body) :is(.help-card, .orders-tablet-card):focus-visible {
+  border-color: var(--card-selected-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.dashboard-shell .workspace, body) :is(.help-card, .orders-tablet-card) {
+    transition: none;
+  }
+  :is(.dashboard-shell .workspace, body) :is(.help-card, .orders-tablet-card):hover {
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------
+ * Selected state (plans) — brand violet instead of the old green
+ * ------------------------------------------------------------- */
+:is(.dashboard-shell .workspace, body) .plan-card.plan-selected {
+  border-color: var(--card-selected-color);
+  box-shadow: inset 0 3px var(--card-selected-color), var(--card-shadow);
+}
+
+/* ---------------------------------------------------------------
+ * Inset cards (live inside another card)
+ * Border colour is left to each component so tier colours and
+ * active states keep working.
+ * ------------------------------------------------------------- */
+:is(.dashboard-shell .workspace, body) :is(.vc-tier-card, .studio-component-card, .studio-template-card) {
+  border-radius: var(--card-inset-radius);
+}
+
+/* Inset cards sit on a card already: no second shadow.
+   (.vc-tier-card is left out: its active state uses an inset shadow.
+    .studio-template-card keeps its own per-template hover colour.) */
+:is(.dashboard-shell .workspace, body) .studio-component-card {
+  box-shadow: none;
+}
+
+:is(.dashboard-shell .workspace, body) .chef-ticket-items {
+  border-radius: var(--card-inset-radius) !important;
+}
+
+/* Kitchen "no orders" placeholder keeps its dashed outline */
+:is(.dashboard-shell .workspace, body) .chef-order-list > .waiter-orders {
+  border-radius: var(--card-radius) !important;
+  box-shadow: none !important;
+}
