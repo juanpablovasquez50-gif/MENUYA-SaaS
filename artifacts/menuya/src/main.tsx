@@ -9,6 +9,7 @@ import App from './App';
 // Loaded after App so it follows every module stylesheet (POS, restaurant, support…).
 import './layout-rhythm.css';
 import './card-system.css';
+import './module-consistency.css';
 import { ErrorBoundary } from '@/components/error-boundary';
 
 const clickokTheme = defineTheme({
